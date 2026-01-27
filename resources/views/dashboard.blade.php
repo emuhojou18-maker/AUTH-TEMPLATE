@@ -10,10 +10,10 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                     <h4>SELAMAT DATANG</h4>
-                    {{ Auth ::user()->name }}
-                    <br>{{ Auth ::user()->email }}
-                    <br>{{ Auth ::user()->created_at }}
-                    <br>{{ Auth ::user()->updated_at }}
+                    {{ Auth::user()->name }}
+                    <br>{{ Auth::user()->email }}
+                    <br>{{ Auth::user()->created_at }}
+                    <br>{{ Auth::user()->updated_at }}
                 </div>
             </div>
         </div>

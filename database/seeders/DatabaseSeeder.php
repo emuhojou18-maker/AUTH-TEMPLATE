@@ -22,12 +22,17 @@ class DatabaseSeeder extends Seeder
             'name' => 'Super Admin',
             'email' => 'admin@example.com',
             'role' => 'admin',
-            'password' => ('admin123'),
+            'password' => Hash::make('admin123'),
         ]);
 
         User::factory()->create([
             'name' => 'Super Amin',
             'email' => 'test@example.com',
+            'role' => 'user',
+        ]);
+
+        $this->call([
+            PelangganSeeder::class,
         ]);
     }
 }
