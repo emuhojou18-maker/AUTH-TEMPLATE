@@ -28,6 +28,16 @@
                             {{ __('Pelanggan') }}
                         </x-nav-link>
                     </div>
+                     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                        <x-nav-link :href="route('barang.index')" :active="request()->routeIs('barang.index')">
+                            {{ __('Barang') }}
+                        </x-nav-link>
+                    </div>
+                     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                        <x-nav-link :href="route('penjualan.index')" :active="request()->routeIs('penjualan.index')">
+                            {{ __('Penjualan') }}
+                        </x-nav-link>
+                    </div>
                 @endif
             </div>
 
