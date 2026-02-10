@@ -13,14 +13,32 @@
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        Dashboard
+                        {{ __('Dashboard') }}
                     </x-nav-link>
                 </div>
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('user')" :active="request()->routeIs('user')">
-                        Data User
-                    </x-nav-link>
-                </div>
+                @if (Auth::user()->role === 'admin')
+                    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                        <x-nav-link :href="route('user')" :active="request()->routeIs('user')">
+                            {{ __('Data User') }}
+                        </x-nav-link>
+                    </div>
+                @else
+                    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                        <x-nav-link :href="route('pelanggan')" :active="request()->routeIs('pelanggan')">
+                            {{ __('Pelanggan') }}
+                        </x-nav-link>
+                    </div>
+                     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                        <x-nav-link :href="route('barang.index')" :active="request()->routeIs('barang.index')">
+                            {{ __('Barang') }}
+                        </x-nav-link>
+                    </div>
+                     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                        <x-nav-link :href="route('penjualan.index')" :active="request()->routeIs('penjualan.index')">
+                            {{ __('Penjualan') }}
+                        </x-nav-link>
+                    </div>
+                @endif
             </div>
 
             <!-- Settings Dropdown -->
@@ -75,6 +93,15 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            @if (Auth::user()->role === 'admin')
+                <x-responsive-nav-link :href="route('user')" :active="request()->routeIs('user')">
+                    {{ __('Data User') }}
+                </x-responsive-nav-link>
+            @else
+                <x-responsive-nav-link :href="route('pelanggan')" :active="request()->routeIs('pelanggan')">
+                    {{ __('Pelanggan') }}
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->
